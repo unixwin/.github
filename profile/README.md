@@ -150,8 +150,8 @@ flowchart TD
 ## MSYS-free scope & platforms
 
 - **No MSYS runtime in the core stack:** On Windows, **niubash** (with **rubash** and **ruline**), **WinuxCmd** coreutils, and **niu-git** are native binaries built without MSYS2, Cygwin, or a POSIX emulation DLL.
-- **External tools resolve on system `PATH`:** Commands and toolchains outside WinuxCmd (language runtimes, compilers, third-party CLIs, and optional `wpm` packages) resolve normally on your system `PATH` with no wrapper or emulation layer in between.
-- **Cross-platform shell availability:** While Windows (x64 & ARM64) carries the full native stack (`niubash` + `WinuxCmd` + `niu-git`), **niubash** also ships native builds for **Linux** (`x86_64` / `aarch64`, including signed `apt` packages), **macOS** (`aarch64` / `x86_64`), and **Android** (`aarch64` / `armv7` `.zip` assets for Termux) using each platform's own system tools.
+- **External tools resolve on system `PATH`:** Commands and toolchains outside WinuxCmd (language runtimes, compilers, third-party CLIs, and optional `wpm` packages) resolve through `PATH`. Some `wpm` packages use native forwarding executables.
+- **Cross-platform shell availability:** While Windows (x64 & ARM64) carries the full native stack (`niubash` + `WinuxCmd` + `niu-git`), **niubash** also ships native builds for **Linux** (`x86_64` / `aarch64`, including signed `apt` packages), **macOS** (see the release assets for available architectures), and **Android** (`aarch64` / `armv7` `.zip` assets for Termux) using each platform's own system tools.
 
 ## Start here
 
@@ -206,7 +206,7 @@ unixwin makes that layer native instead: real Bash semantics from a from-scratch
   - **[niu-git](https://github.com/unixwin/niu-git)**（无 MSYS 的 Git）：基于 MSVC + CMake 构建的原生 Windows Git 发行版（x64 & ARM64，schannel TLS），不捆绑 bash、perl 或 MSYS2；随 niubash 捆绑并通过 `wpm` 分发，脚本类子命令通过 `PATH` 上的 `sh` 执行。
   - **[oh-my-niu](https://github.com/unixwin/oh-my-niu)**（插件与主题）：niubash 的官方插件框架与默认插件包（Bash / niubash 脚本实现，目录即插件、主题即插件）。
   - **[unixwin.dev](https://unixwin.dev)**（官方网站）：集中提供文档、下载与实时更新日志；另有多项配套仓库（`wpm-source`、`wpm-artifacts`、`wpm-gui`、`apt`、`winuxcmd-i18n` 等）支撑分发与生态。
-- **无 MSYS 边界说明**：在 Windows 上，**niubash** 核心栈（含 `rubash`、`ruline`）、**WinuxCmd** coreutils 与 **niu-git** 本身均不依赖 MSYS/Cygwin 运行时或 POSIX 仿真 DLL；非 WinuxCmd 工具（编译器、语言工具链、第三方 CLI 及可选 `wpm` 包）直接按系统 `PATH` 解析，不经过任何包装或仿真层。在 Linux、macOS 与 Android 上，`niubash` 直接调用各自系统的原生工具。
+- **无 MSYS 边界说明**：在 Windows 上，**niubash** 核心栈（含 `rubash`、`ruline`）、**WinuxCmd** coreutils 与 **niu-git** 本身均不依赖 MSYS/Cygwin 运行时或 POSIX 仿真 DLL；非 WinuxCmd 工具（编译器、语言工具链、第三方 CLI 及可选 `wpm` 包）按系统 `PATH` 解析，部分 `wpm` 包使用原生转发程序。在 Linux、macOS 与 Android 上，`niubash` 直接调用各自系统的原生工具。
 - **参与贡献**：欢迎阅读[贡献指南](https://github.com/unixwin/.github/blob/main/CONTRIBUTING.md)，或在对应仓库提交带有 GNU Bash 对比的兼容性报告与建议。
 
 <div align="center">
