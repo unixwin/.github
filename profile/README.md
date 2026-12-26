@@ -67,7 +67,7 @@ flowchart TD
       <img src="https://img.shields.io/github/stars/unixwin/WinuxCmd" alt="WinuxCmd stars" />
     </td>
     <td>
-      <strong>The commands.</strong> 176 Unix commands in one ~3 MB native Windows executable — real Windows paths, no path-translation pain. Usable standalone today; also serves as niubash's Windows coreutils layer.<br/>
+      <strong>The commands.</strong> 176 Unix commands in one native Windows executable — real Windows paths, no path-translation pain. Usable standalone today; also serves as niubash's Windows coreutils layer.<br/>
       <sub>C++ &amp; Rust · Windows x64 &amp; ARM64</sub>
     </td>
     <td>
@@ -200,7 +200,7 @@ unixwin makes that layer native instead: real Bash semantics from a from-scratch
 
 - **核心家族成员**：
   - **[niubash](https://github.com/unixwin/niubash)**（用户入口）：原生 Rust 实现的真实 Bash，覆盖 REPL、补全、提示符、历史记录与面向 agent 的 `--ec` 执行模式；支持 Windows（x64/ARM64）、Linux（含签名 `apt` 仓库）、macOS 与 Android（`aarch64`/`armv7` Termux `.zip`）。
-  - **[WinuxCmd](https://github.com/unixwin/WinuxCmd)**（原生命令集）：将 176 个常见 Unix 命令集成在约 3 MB 的单文件原生可执行程序中（C++ & Rust，支持 Windows x64 与 ARM64），直接使用真实 Windows 路径，既可独立使用，也作为 niubash 的 Windows 核心工具层（内含 `wpm` 包管理器）。
+  - **[WinuxCmd](https://github.com/unixwin/WinuxCmd)**（原生命令集）：将 176 个常见 Unix 命令集成在单个原生可执行文件中（C++ & Rust，支持 Windows x64 与 ARM64），直接使用真实 Windows 路径，既可独立使用，也作为 niubash 的 Windows 核心工具层（内含 `wpm` 包管理器）。
   - **[rubash](https://github.com/unixwin/rubash)**（语言引擎）：从零用 Rust 实现的可嵌入 GNU Bash 5.3 兼容引擎，直接对照 GNU Bash 上游测试集验证兼容性，支持 Windows、Linux 与 macOS（并在 CI 中验证 Android 交叉编译）。
   - **[ruline](https://github.com/unixwin/ruline)**（行编辑器）：用 Rust 实现的 GNU readline 8.x 兼容交互式编辑器（提供干净实现的 `readline-abi` C 层），为 niubash 提供编辑、键位与历史能力，支持 Windows、Linux、macOS 与 Android。
   - **[niu-git](https://github.com/unixwin/niu-git)**（无 MSYS 的 Git）：基于 MSVC + CMake 构建的原生 Windows Git 发行版（x64 & ARM64，schannel TLS），不捆绑 bash、perl 或 MSYS2；随 niubash 捆绑并通过 `wpm` 分发，脚本类子命令通过 `PATH` 上的 `sh` 执行。
