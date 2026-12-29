@@ -64,8 +64,8 @@ flowchart TD
       <img src="https://img.shields.io/github/stars/unixwin/WinuxCmd" alt="WinuxCmd stars" />
     </td>
     <td>
-      <strong>The commands.</strong> 176 Unix commands in one ~3 MB native Windows executable — real Windows paths, no path-translation pain. Usable standalone today; also serves as niubash's coreutils layer.<br/>
-      <sub>C++ · Windows x64 &amp; ARM64 · v1.0.0 stable is out</sub>
+      <strong>The commands.</strong> 176 Unix commands in one native Windows executable — real Windows paths, no path-translation pain. Usable standalone today; also serves as niubash's coreutils layer.<br/>
+      <sub>Rust · Windows x64 &amp; ARM64</sub>
     </td>
     <td>
       <a href="https://github.com/unixwin/WinuxCmd/releases">Releases</a> ·
